@@ -1,0 +1,6 @@
+{
+  "name": "Haltestelle — German Grammar, Audio & Exercises",
+  "description": "Interactive German B1/A2+ learning studio covering Chapters 10–16 and Haltestellen E–G with visual grammar explanations, native audio dialogues, and interactive drills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
