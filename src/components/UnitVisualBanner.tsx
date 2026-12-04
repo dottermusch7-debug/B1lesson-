@@ -1,230 +1,210 @@
-import { useState } from "react";
 import { ChapterUnit } from "../types/curriculum";
 
 interface UnitVisualBannerProps {
   unit: ChapterUnit;
 }
 
-const CHAPTER_IMAGES: Record<string, { src: string; alt: string; caption: string }> = {
-  "kapitel-10": {
-    src: "/src/assets/images/kapitel_10_sport_1796386664199.jpg",
-    alt: "People cycling, jogging, and playing badminton along the Danube Island in Vienna",
-    caption: "Donauinsel Wien · Sport & Freizeit",
-  },
-  "kapitel-11": {
-    src: "/src/assets/images/kapitel_11_familie_1796386664233.jpg",
-    alt: "Parents and children spending an afternoon together in a sunny Austrian park",
-    caption: "Familienalltag · Mütter, Väter, Kinder",
-  },
-  "kapitel-12": {
-    src: "/src/assets/images/kapitel_12_beruf_1796386664721.jpg",
-    alt: "Career consultation in a bright Vienna office with diplomas and blueprints",
-    caption: "Beratungsstelle · Berufliche Anerkennung",
-  },
-  "kapitel-13": {
-    src: "/src/assets/images/kapitel_13_freiwillig_1796386665088.jpg",
-    alt: "Neighbors volunteering together in a community garden and courtyard café",
-    caption: "Nachbarschaftshilfe · Freiwilliges Engagement",
-  },
-  "kapitel-14": {
-    src: "/src/assets/images/kapitel_14_zuhause_1796386665891.jpg",
-    alt: "Sunlit Viennese apartment living room with wooden parquet floor, plants, and moving boxes",
-    caption: "Einzug in Wien · Ein neues Zuhause",
-  },
-  "kapitel-15": {
-    src: "/src/assets/images/kapitel_15_wien_1796386665977.jpg",
-    alt: "Vienna cityscape with Stephansdom, red Ringstraße tram, coffeehouse, and Prater Ferris wheel",
-    caption: "Ringstraße & Stephansdom · Weltstadt Wien",
-  },
-};
-
-function HaltestelleRouteSvg({ stopLabel }: { stopLabel: string }) {
-  const stops = [
-    { x: 64, label: "10", name: "Sport" },
-    { x: 140, label: "E", name: "Station E", isStop: true },
-    { x: 216, label: "11", name: "Familie" },
-    { x: 292, label: "12", name: "Beruf" },
-    { x: 368, label: "F", name: "Station F", isStop: true },
-    { x: 444, label: "13", name: "Freiwillig" },
-    { x: 520, label: "14", name: "Zuhause" },
-    { x: 596, label: "G", name: "Station G", isStop: true },
-  ];
-
+function BuergeramtIllustrationSvg() {
   return (
     <svg
-      viewBox="0 0 660 220"
-      className="w-full h-full bg-[#F5F2EB]"
+      viewBox="0 0 640 360"
+      className="w-full h-full bg-[#F5F2EA]"
       role="img"
-      aria-label={`Haltestelle ${stopLabel} transit route diagram`}
+      aria-label="Editorial illustration of a German Bürgeramt office counter with an appointment ticket, passport, and registration form"
     >
-      {/* Subtle architectural grid lines */}
-      <g stroke="#E5E0D5" strokeWidth="1">
-        <line x1="0" y1="55" x2="660" y2="55" />
-        <line x1="0" y1="110" x2="660" y2="110" />
-        <line x1="0" y1="165" x2="660" y2="165" />
+      {/* Wall & Window */}
+      <rect x="0" y="0" width="640" height="248" fill="#F5F2EA" />
+      <rect x="34" y="28" width="166" height="154" rx="4" fill="#E3EDF5" stroke="#27272A" strokeWidth="2.5" />
+      <line x1="117" y1="28" x2="117" y2="182" stroke="#27272A" strokeWidth="2" />
+      <line x1="34" y1="105" x2="200" y2="105" stroke="#27272A" strokeWidth="2" />
+
+      {/* Rathaus Clock Tower outside window */}
+      <rect x="86" y="64" width="38" height="118" fill="#D6CFC2" stroke="#27272A" strokeWidth="1.5" />
+      <polygon points="82,64 105,36 128,64" fill="#B91C1C" stroke="#27272A" strokeWidth="1.5" />
+      <circle cx="105" cy="86" r="10" fill="#FAF9F6" stroke="#27272A" strokeWidth="1.5" />
+      <line x1="105" y1="86" x2="105" y2="80" stroke="#27272A" strokeWidth="1.5" />
+      <line x1="105" y1="86" x2="110" y2="88" stroke="#27272A" strokeWidth="1.5" />
+
+      {/* Digital Queue Display & Wall Sign */}
+      <rect x="236" y="34" width="174" height="58" rx="6" fill="#18181B" stroke="#27272A" strokeWidth="2" />
+      <text x="254" y="56" fontSize="11" fontFamily="IBM Plex Mono, monospace" fill="#A1A1AA">
+        SCHALTER 04
+      </text>
+      <text x="254" y="79" fontSize="20" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="#FDE047">
+        A-14 · BITTE
+      </text>
+
+      {/* Office Board */}
+      <rect x="442" y="34" width="164" height="112" rx="4" fill="#FFFFFF" stroke="#27272A" strokeWidth="2" />
+      <rect x="442" y="34" width="164" height="24" fill="#B91C1C" />
+      <text x="524" y="50" textAnchor="middle" fontSize="11" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="#FFFFFF">
+        BÜRGERAMT
+      </text>
+      <text x="456" y="76" fontSize="11" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif" fill="#27272A">
+        • Anmeldung
+      </text>
+      <text x="456" y="96" fontSize="11" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif" fill="#27272A">
+        • Meldebescheinigung
+      </text>
+      <text x="456" y="116" fontSize="11" fontWeight="600" fontFamily="Plus Jakarta Sans, sans-serif" fill="#27272A">
+        • Reisepass &amp; Termin
+      </text>
+      <text x="456" y="136" fontSize="10" fontFamily="IBM Plex Mono, monospace" fill="#71717A">
+        Mo–Fr 08:00–16:00
+      </text>
+
+      {/* Wooden Service Counter */}
+      <rect x="0" y="236" width="640" height="22" fill="#D4A373" stroke="#27272A" strokeWidth="2.5" />
+      <rect x="0" y="258" width="640" height="102" fill="#E6D5B8" />
+
+      {/* Anmeldeformular Sheet on Desk */}
+      <g transform="translate(214, 178)">
+        <rect x="0" y="0" width="150" height="84" rx="3" fill="#FFFFFF" stroke="#27272A" strokeWidth="2" />
+        <text x="12" y="19" fontSize="10" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="#18181B">
+          ANMELDUNG
+        </text>
+        <line x1="12" y1="28" x2="136" y2="28" stroke="#D4D4D8" strokeWidth="2" />
+        <line x1="12" y1="40" x2="112" y2="40" stroke="#D4D4D8" strokeWidth="2" />
+        <line x1="12" y1="52" x2="128" y2="52" stroke="#D4D4D8" strokeWidth="2" />
+        {/* Official Red Stamp */}
+        <circle cx="118" cy="64" r="14" fill="none" stroke="#B91C1C" strokeWidth="2" />
+        <text x="118" y="67" textAnchor="middle" fontSize="7" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="#B91C1C">
+          GEPRÜFT
+        </text>
       </g>
 
-      {/* Tram line track */}
-      <line
-        x1="50"
-        y1="115"
-        x2="610"
-        y2="115"
-        stroke="#27272A"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
+      {/* Reisepass */}
+      <g transform="translate(394, 186)">
+        <rect x="0" y="0" width="62" height="72" rx="5" fill="#7F1D1D" stroke="#27272A" strokeWidth="2" />
+        <text x="31" y="22" textAnchor="middle" fontSize="8" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="#FDE68A">
+          PASS
+        </text>
+        <circle cx="31" cy="44" r="10" fill="none" stroke="#FDE68A" strokeWidth="1.5" />
+      </g>
 
-      {/* Active segment highlight */}
-      {stops.map((stop) => {
-        const isCurrent = stop.label === stopLabel;
-        return (
-          <g key={stop.label}>
-            {isCurrent && (
-              <circle
-                cx={stop.x}
-                cy="115"
-                r="22"
-                fill="#B91C1C"
-                fillOpacity="0.14"
-              />
-            )}
-            <circle
-              cx={stop.x}
-              cy="115"
-              r={stop.isStop ? 11 : 7}
-              fill={isCurrent ? "#B91C1C" : stop.isStop ? "#FFFFFF" : "#52525B"}
-              stroke={isCurrent ? "#B91C1C" : "#27272A"}
-              strokeWidth="2.5"
-            />
-            <text
-              x={stop.x}
-              y="88"
-              textAnchor="middle"
-              fontSize="12"
-              fontWeight={isCurrent ? "700" : "500"}
-              fontFamily="IBM Plex Mono, monospace"
-              fill={isCurrent ? "#B91C1C" : "#3F3F46"}
-            >
-              {stop.label}
-            </text>
-            <text
-              x={stop.x}
-              y="148"
-              textAnchor="middle"
-              fontSize="10.5"
-              fontWeight={isCurrent ? "700" : "500"}
-              fontFamily="Plus Jakarta Sans, sans-serif"
-              fill={isCurrent ? "#18181B" : "#52525B"}
-            >
-              {stop.name}
-            </text>
-          </g>
-        );
-      })}
+      {/* Desk Stamp & Pen Holder */}
+      <g transform="translate(492, 192)">
+        <rect x="0" y="34" width="38" height="14" rx="2" fill="#27272A" />
+        <rect x="13" y="14" width="12" height="20" rx="2" fill="#52525B" />
+        <circle cx="19" cy="11" r="9" fill="#B91C1C" stroke="#27272A" strokeWidth="2" />
+      </g>
 
-      {/* Station header sign */}
-      <rect x="24" y="18" width="144" height="28" rx="4" fill="#B91C1C" />
-      <text
-        x="96"
-        y="36"
-        textAnchor="middle"
-        fontSize="12"
-        fontWeight="700"
-        fontFamily="IBM Plex Mono, monospace"
-        fill="#FFFFFF"
-      >
-        HALTESTELLE {stopLabel}
-      </text>
+      {/* Plant on left corner */}
+      <g transform="translate(76, 174)">
+        <polygon points="10,62 46,62 40,34 16,34" fill="#B45309" stroke="#27272A" strokeWidth="2" />
+        <path d="M28 34 Q12 10 4 20 Q18 28 28 34" fill="#4D7C5D" stroke="#27272A" strokeWidth="1.5" />
+        <path d="M28 34 Q28 2 44 10 Q42 26 28 34" fill="#3F6E50" stroke="#27272A" strokeWidth="1.5" />
+        <path d="M28 34 Q48 18 54 30 Q40 36 28 34" fill="#659173" stroke="#27272A" strokeWidth="1.5" />
+      </g>
     </svg>
   );
 }
 
-function HomecomingSvg() {
+function CelebrationIllustrationSvg() {
   return (
     <svg
       viewBox="0 0 640 360"
-      className="w-full h-full bg-[#F5EFE4]"
+      className="w-full h-full bg-[#FDF6EB]"
       role="img"
-      aria-label="Illustration of an Austrian town square and mountains representing feeling at home"
+      aria-label="Editorial illustration of a festive celebration table with lanterns, birthday cake, invitation card, and gifts"
     >
-      {/* Sky warm sun */}
-      <circle cx="515" cy="78" r="34" fill="#F59E0B" fillOpacity="0.28" />
-      <circle cx="515" cy="78" r="22" fill="#D97706" fillOpacity="0.45" />
+      {/* Warm Evening Sky & Garden Backdrop */}
+      <rect x="0" y="0" width="640" height="248" fill="#FDF6EB" />
+      <circle cx="540" cy="68" r="28" fill="#F59E0B" fillOpacity="0.22" />
 
-      {/* Distant Alpine silhouettes */}
-      <path
-        d="M0 245 L95 155 L175 210 L265 130 L370 215 L455 150 L560 205 L640 165 L640 360 L0 360 Z"
-        fill="#D6D3C9"
-      />
-      <path
-        d="M0 265 L125 205 L230 245 L340 190 L470 240 L640 205 L640 360 L0 360 Z"
-        fill="#C2BEB2"
-      />
+      {/* Festive String Lights / Pennants */}
+      <path d="M0 44 Q160 92 320 50 Q480 92 640 44" fill="none" stroke="#27272A" strokeWidth="2" />
+      {[
+        { x: 65, y: 61, color: "#B91C1C" },
+        { x: 135, y: 71, color: "#D97706" },
+        { x: 205, y: 69, color: "#047857" },
+        { x: 275, y: 56, color: "#0369A1" },
+        { x: 365, y: 58, color: "#B91C1C" },
+        { x: 435, y: 70, color: "#D97706" },
+        { x: 505, y: 70, color: "#047857" },
+        { x: 575, y: 58, color: "#0369A1" },
+      ].map((b, i) => (
+        <g key={i}>
+          <circle cx={b.x} cy={b.y + 8} r="10" fill={b.color} stroke="#27272A" strokeWidth="1.5" />
+          <circle cx={b.x} cy={b.y + 8} r="16" fill={b.color} fillOpacity="0.14" />
+        </g>
+      ))}
 
-      {/* Townhouses */}
-      <g stroke="#27272A" strokeWidth="2">
-        <rect x="65" y="195" width="95" height="125" fill="#E7D8C3" />
-        <polygon points="58,195 112,150 167,195" fill="#B91C1C" />
-        <rect x="85" y="218" width="22" height="28" fill="#FAF9F6" />
-        <rect x="120" y="218" width="22" height="28" fill="#FAF9F6" />
-        <rect x="98" y="272" width="28" height="48" fill="#78350F" />
+      {/* Paper Banner */}
+      <polygon points="150,92 174,92 162,118" fill="#B91C1C" stroke="#27272A" strokeWidth="1.5" />
+      <polygon points="196,98 220,98 208,124" fill="#F59E0B" stroke="#27272A" strokeWidth="1.5" />
+      <polygon points="242,100 266,100 254,126" fill="#047857" stroke="#27272A" strokeWidth="1.5" />
+      <polygon points="374,100 398,100 386,126" fill="#0369A1" stroke="#27272A" strokeWidth="1.5" />
+      <polygon points="420,98 444,98 432,124" fill="#B91C1C" stroke="#27272A" strokeWidth="1.5" />
+      <polygon points="466,92 490,92 478,118" fill="#F59E0B" stroke="#27272A" strokeWidth="1.5" />
 
-        <rect x="160" y="175" width="120" height="145" fill="#F3EAD8" />
-        <polygon points="154,175 220,125 286,175" fill="#9A3412" />
-        <rect x="182" y="200" width="24" height="30" fill="#FAF9F6" />
-        <rect x="234" y="200" width="24" height="30" fill="#FAF9F6" />
-        <rect x="206" y="268" width="30" height="52" fill="#451A03" />
+      {/* Festive Table */}
+      <rect x="44" y="232" width="552" height="22" rx="4" fill="#FFFFFF" stroke="#27272A" strokeWidth="2.5" />
+      <rect x="54" y="254" width="532" height="106" fill="#EDE4D3" />
 
-        <rect x="280" y="205" width="105" height="115" fill="#DCE4D9" />
-        <polygon points="274,205 332,162 391,205" fill="#3F3F46" />
-        <rect x="302" y="226" width="22" height="26" fill="#FAF9F6" />
-        <rect x="342" y="226" width="22" height="26" fill="#FAF9F6" />
+      {/* Birthday / Celebration Cake */}
+      <g transform="translate(248, 134)">
+        {/* Stand */}
+        <rect x="18" y="90" width="108" height="8" rx="3" fill="#E4E4E7" stroke="#27272A" strokeWidth="2" />
+        <rect x="64" y="98" width="16" height="10" fill="#D4D4D8" stroke="#27272A" strokeWidth="1.5" />
+        {/* Bottom Tier */}
+        <rect x="22" y="54" width="100" height="36" rx="4" fill="#FDE68A" stroke="#27272A" strokeWidth="2" />
+        <path d="M22 64 Q36 74 50 64 Q64 74 78 64 Q92 74 106 64 Q116 70 122 64 L122 54 L22 54 Z" fill="#B91C1C" />
+        {/* Top Tier */}
+        <rect x="42" y="24" width="60" height="30" rx="4" fill="#FEF3C7" stroke="#27272A" strokeWidth="2" />
+        {/* Candles */}
+        {[54, 72, 90].map((cx, idx) => (
+          <g key={idx}>
+            <rect x={cx - 2} y="6" width="4" height="18" fill="#0369A1" stroke="#27272A" strokeWidth="1" />
+            <ellipse cx={cx} cy="2" rx="3" ry="5" fill="#F59E0B" />
+          </g>
+        ))}
       </g>
 
-      {/* Park trees */}
-      <g>
-        <rect x="445" y="245" width="10" height="75" fill="#78350F" />
-        <circle cx="450" cy="222" r="34" fill="#4D7C5D" stroke="#27272A" strokeWidth="2" />
-        <rect x="530" y="255" width="9" height="65" fill="#78350F" />
-        <circle cx="535" cy="235" r="28" fill="#659173" stroke="#27272A" strokeWidth="2" />
+      {/* Invitation Card on Table */}
+      <g transform="translate(88, 174)">
+        <rect x="0" y="0" width="112" height="62" rx="4" fill="#FFFFFF" stroke="#27272A" strokeWidth="2" />
+        <text x="56" y="24" textAnchor="middle" fontSize="10" fontWeight="700" fontFamily="IBM Plex Mono, monospace" fill="#B91C1C">
+          EINLADUNG
+        </text>
+        <line x1="20" y1="36" x2="92" y2="36" stroke="#D4D4D8" strokeWidth="2" />
+        <line x1="28" y1="47" x2="84" y2="47" stroke="#D4D4D8" strokeWidth="2" />
       </g>
 
-      {/* Cobblestone foreground */}
-      <rect x="0" y="318" width="640" height="42" fill="#E4DFD3" />
-      <line x1="0" y1="318" x2="640" y2="318" stroke="#27272A" strokeWidth="2" />
+      {/* Wrapped Gift Box */}
+      <g transform="translate(442, 166)">
+        <rect x="0" y="16" width="74" height="50" rx="3" fill="#047857" stroke="#27272A" strokeWidth="2" />
+        <rect x="-4" y="6" width="82" height="14" rx="2" fill="#059669" stroke="#27272A" strokeWidth="2" />
+        <rect x="32" y="6" width="10" height="60" fill="#FDE047" stroke="#27272A" strokeWidth="1.5" />
+        <circle cx="30" cy="4" r="6" fill="none" stroke="#FDE047" strokeWidth="2.5" />
+        <circle cx="44" cy="4" r="6" fill="none" stroke="#FDE047" strokeWidth="2.5" />
+      </g>
+
+      {/* Toast Glasses */}
+      <g transform="translate(538, 180)">
+        <path d="M4 0 L24 0 L20 26 L8 26 Z" fill="#FDE68A" stroke="#27272A" strokeWidth="2" />
+        <line x1="14" y1="26" x2="14" y2="46" stroke="#27272A" strokeWidth="2" />
+        <line x1="6" y1="46" x2="22" y2="46" stroke="#27272A" strokeWidth="2" />
+      </g>
     </svg>
   );
 }
 
 export function UnitVisualBanner({ unit }: UnitVisualBannerProps) {
-  const [imgFailed, setImgFailed] = useState(false);
-  const imageMeta = CHAPTER_IMAGES[unit.id];
-
   return (
     <figure className="bg-white border border-stone-200 rounded-xl overflow-hidden flex flex-col justify-between h-full">
       <div className="relative aspect-[16/9] w-full bg-stone-100 overflow-hidden">
-        {imageMeta && !imgFailed ? (
-          <img
-            src={imageMeta.src}
-            alt={imageMeta.alt}
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover"
-          />
-        ) : unit.kind === "haltestelle" ? (
-          <HaltestelleRouteSvg stopLabel={unit.numberLabel} />
+        {unit.id === "lektion-15" ? (
+          <BuergeramtIllustrationSvg />
         ) : (
-          <HomecomingSvg />
+          <CelebrationIllustrationSvg />
         )}
       </div>
       <figcaption className="px-4 py-2.5 border-t border-stone-200 bg-stone-50/70 flex items-center justify-between gap-2 text-xs text-zinc-600">
         <span className="truncate font-medium">
-          {imageMeta && !imgFailed
-            ? imageMeta.caption
-            : unit.kind === "haltestelle"
-              ? `Haltestelle ${unit.numberLabel} · Wiederholung & Synthese`
-              : "Heimat & Alltag · Hier bleibe ich."}
+          {unit.id === "lektion-15"
+            ? "Bürgeramt & Behörden · Formulare, Termine & Anträge"
+            : "Feste, Traditionen & Einladungen · Das feiern wir!"}
         </span>
         <span className="font-mono tabular-nums text-zinc-500 shrink-0">
           S. {unit.page}

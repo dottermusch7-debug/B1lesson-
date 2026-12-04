@@ -1,11 +1,7 @@
 import { ChapterUnit } from "../types/curriculum";
-import { UNITS_PART_1 } from "./unitsPart1";
-import { UNITS_PART_2 } from "./unitsPart2";
+import { A2_LESSONS } from "./a2Lessons15_16";
 
-export const CURRICULUM_UNITS: ChapterUnit[] = [
-  ...UNITS_PART_1,
-  ...UNITS_PART_2,
-];
+export const CURRICULUM_UNITS: ChapterUnit[] = A2_LESSONS;
 
 export function getUnitById(id: string): ChapterUnit {
   return CURRICULUM_UNITS.find((u) => u.id === id) ?? CURRICULUM_UNITS[0];

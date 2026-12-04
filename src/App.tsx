@@ -3,6 +3,7 @@ import {
   BookOpen,
   Headphones,
   PenTool,
+  Layers,
   ChevronLeft,
   ChevronRight,
   Menu,
@@ -14,13 +15,14 @@ import { ProgressMap } from "./types/curriculum";
 import { AudioEngine, useGermanAudio } from "./utils/audioPlayer";
 import { CurriculumRail, getUnitCompletion } from "./components/CurriculumRail";
 import { GrammarLab } from "./components/GrammarLab";
+import { VocabularyDeck } from "./components/VocabularyDeck";
 import { AudioStudio } from "./components/AudioStudio";
 import { ExerciseSuite } from "./components/ExerciseSuite";
 import { UnitVisualBanner } from "./components/UnitVisualBanner";
 
-type WorkspaceTab = "grammar" | "audio" | "exercises";
+type WorkspaceTab = "grammar" | "vocabulary" | "audio" | "exercises";
 
-const PROGRESS_STORAGE_KEY = "haltestelle_progress_v1";
+const PROGRESS_STORAGE_KEY = "haltestelle_progress_v2";
 
 function loadProgress(): ProgressMap {
   try {
@@ -90,7 +92,11 @@ export default function App() {
   const markComplete = useCallback(
     (
       unitId: string,
-      field: "completedFillIds" | "completedBuilderIds" | "completedListeningIds",
+      field:
+        | "completedFillIds"
+        | "completedBuilderIds"
+        | "completedListeningIds"
+        | "completedPracticalIds",
       itemId: string
     ) => {
       setProgressMap((prev) => {
@@ -98,14 +104,16 @@ export default function App() {
           completedFillIds: [],
           completedBuilderIds: [],
           completedListeningIds: [],
+          completedPracticalIds: [],
           audioListened: false,
         };
-        if (existing[field].includes(itemId)) return prev;
+        const currentList = existing[field] ?? [];
+        if (currentList.includes(itemId)) return prev;
         return {
           ...prev,
           [unitId]: {
             ...existing,
-            [field]: [...existing[field], itemId],
+            [field]: [...currentList, itemId],
           },
         };
       });
@@ -119,6 +127,7 @@ export default function App() {
         completedFillIds: [],
         completedBuilderIds: [],
         completedListeningIds: [],
+        completedPracticalIds: [],
         audioListened: false,
       };
       if (existing.audioListened) return prev;
@@ -136,6 +145,7 @@ export default function App() {
     completedFillIds: [],
     completedBuilderIds: [],
     completedListeningIds: [],
+    completedPracticalIds: [],
     audioListened: false,
   };
   const { completed, total } = getUnitCompletion(activeUnit, progressMap);
@@ -193,6 +203,17 @@ export default function App() {
             }`}
           >
             Grammar
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("vocabulary")}
+            className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              activeTab === "vocabulary"
+                ? "border-[#B91C1C] text-zinc-900 font-semibold"
+                : "border-transparent hover:text-zinc-900"
+            }`}
+          >
+            Vocabulary
           </button>
           <button
             type="button"
@@ -273,17 +294,17 @@ export default function App() {
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 font-mono">
                     <span className="font-semibold text-zinc-800">
-                      {activeUnit.kind === "chapter"
-                        ? `Kapitel ${activeUnit.numberLabel}`
-                        : `Haltestelle ${activeUnit.numberLabel}`}
+                      Lektion {activeUnit.numberLabel}
                     </span>
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">Seite {activeUnit.page}</span>
                     <span aria-hidden="true">·</span>
                     <span>{activeUnit.cefrLevel}</span>
                     <span aria-hidden="true">·</span>
+                    <span>{activeUnit.teachingHours}</span>
+                    <span aria-hidden="true">·</span>
                     <span className="tabular-nums">
-                      {completed}/{total} exercises completed
+                      {completed}/{total} completed
                     </span>
                   </div>
 
@@ -332,35 +353,49 @@ export default function App() {
                     role="tab"
                     aria-selected={activeTab === "grammar"}
                     onClick={() => setActiveTab("grammar")}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       activeTab === "grammar"
                         ? "bg-white text-zinc-900 shadow-xs"
                         : "text-zinc-600 hover:text-zinc-900"
                     }`}
                   >
                     <BookOpen className="w-4 h-4" />
-                    <span>Grammar Explanation</span>
+                    <span>Grammar</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={activeTab === "vocabulary"}
+                    onClick={() => setActiveTab("vocabulary")}
+                    className={`inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      activeTab === "vocabulary"
+                        ? "bg-white text-zinc-900 shadow-xs"
+                        : "text-zinc-600 hover:text-zinc-900"
+                    }`}
+                  >
+                    <Layers className="w-4 h-4" />
+                    <span>Vocabulary &amp; Goals</span>
                   </button>
                   <button
                     type="button"
                     role="tab"
                     aria-selected={activeTab === "audio"}
                     onClick={() => setActiveTab("audio")}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       activeTab === "audio"
                         ? "bg-white text-zinc-900 shadow-xs"
                         : "text-zinc-600 hover:text-zinc-900"
                     }`}
                   >
                     <Headphones className="w-4 h-4" />
-                    <span>Audio &amp; Dialogue</span>
+                    <span>Audio</span>
                   </button>
                   <button
                     type="button"
                     role="tab"
                     aria-selected={activeTab === "exercises"}
                     onClick={() => setActiveTab("exercises")}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       activeTab === "exercises"
                         ? "bg-white text-zinc-900 shadow-xs"
                         : "text-zinc-600 hover:text-zinc-900"
@@ -425,6 +460,14 @@ export default function App() {
               />
             )}
 
+            {activeTab === "vocabulary" && (
+              <VocabularyDeck
+                unit={activeUnit}
+                audioState={audio}
+                onSpeak={audio.play}
+              />
+            )}
+
             {activeTab === "audio" && (
               <AudioStudio
                 unit={activeUnit}
@@ -453,6 +496,9 @@ export default function App() {
                 }
                 onCompleteListening={(uId, itemId) =>
                   markComplete(uId, "completedListeningIds", itemId)
+                }
+                onCompletePractical={(uId, itemId) =>
+                  markComplete(uId, "completedPracticalIds", itemId)
                 }
               />
             )}

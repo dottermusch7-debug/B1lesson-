@@ -60,6 +60,20 @@ export interface AudioSection {
   keyPhrases: KeyPhrase[];
 }
 
+export interface VocabItem {
+  id: string;
+  german: string;
+  pluralOrForm?: string;
+  english: string;
+  example: string;
+}
+
+export interface VocabCategory {
+  id: string;
+  title: string;
+  items: VocabItem[];
+}
+
 export interface FillBlankQuestion {
   id: string;
   promptBefore: string;
@@ -96,25 +110,48 @@ export interface ListeningDrill {
   questions: ListeningQuestion[];
 }
 
+export interface PracticalTaskField {
+  id: string;
+  label: string;
+  prompt: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+}
+
+export interface PracticalLab {
+  title: string;
+  description: string;
+  documentHeading: string;
+  fields: PracticalTaskField[];
+  compiledTemplate: string;
+}
+
 export interface ChapterUnit {
   id: string;
   kind: "chapter" | "haltestelle";
-  numberLabel: string; // "10", "11", ... or "E", "F", "G"
+  numberLabel: string;
   title: string;
   page: number;
   subtitle: string;
   cefrLevel: string;
+  teachingHours: string;
+  vocabScope: string;
+  canDoGoals: string[];
   grammarTopics: GrammarTopic[];
+  vocabCategories: VocabCategory[];
   audioSection: AudioSection;
   fillBlanks: FillBlankQuestion[];
   sentenceBuilders: SentenceBuilderTask[];
   listeningDrill: ListeningDrill;
+  practicalLab: PracticalLab;
 }
 
 export interface UnitProgress {
   completedFillIds: string[];
   completedBuilderIds: string[];
   completedListeningIds: string[];
+  completedPracticalIds: string[];
   audioListened: boolean;
 }
 

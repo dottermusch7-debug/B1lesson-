@@ -17,13 +17,15 @@ export function getUnitCompletion(
   const total =
     unit.fillBlanks.length +
     unit.sentenceBuilders.length +
-    unit.listeningDrill.questions.length;
+    unit.listeningDrill.questions.length +
+    unit.practicalLab.fields.length;
   if (!prog) return { completed: 0, total };
 
   const completed =
     prog.completedFillIds.length +
     prog.completedBuilderIds.length +
-    prog.completedListeningIds.length;
+    prog.completedListeningIds.length +
+    (prog.completedPracticalIds?.length ?? 0);
   return { completed, total };
 }
 
@@ -124,7 +126,7 @@ export function CurriculumRail({
       </div>
 
       <div className="p-5 border-t border-stone-300/80 flex items-center justify-between text-xs text-zinc-600">
-        <span>Kapitel 10–16 · A2+/B1</span>
+        <span>A2 · Lektionen 15–16</span>
         {completedTasks > 0 && (
           <button
             type="button"
